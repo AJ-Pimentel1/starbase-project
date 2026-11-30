@@ -41,6 +41,17 @@ void list_locations(Map *map);
 
 void search_locations(Map *map, const char *search_term);
 
+void print_route(Map *map, const char *source, const char *destination);
+
+bool add_link(Map *map, const char *start_name, const char *dest_name, uint16_t weight);
+
+bool delete_link(Map *map, const char *start_name, const char *dest_name);
+
+bool add_location(Map *map, const char *name);
+
+bool delete_location(Map *map, const char *name);
+
 #endif
+
 
 

@@ -41,5 +41,7 @@ typedef enum {
 
 NodeReadResult read_node(FILE *fp, Node *node);
 
+void free_node(Node *node);
+
 #endif
 

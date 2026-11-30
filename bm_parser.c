@@ -314,8 +314,25 @@ int main(void) {
     printf("\nTesting the serach_location function with 'Rem'... Here are the search results:\n");
     search_locations(&map, "Rem");
 
+    printf("\n testing route print function. here is the route from Earth to Risa:\n");
+    print_route(&map, "Earth", "Risa");
 
+    add_link(&map, "Earth", "Vulcan", 10);
+    printf("\n testing route print function. here is the route from Earth to Vulcan before fixing weight:\n");
+    print_route(&map, "Earth", "Vulcan");
+    add_link(&map, "Earth", "Vulcan", 5);
+    printf("\n testing route print function. here is the route from Earth to Vulcan after fixing weight:\n");
+    print_route(&map, "Earth", "Vulcan");
+    add_link(&map, "Earth", "Mars", 0);
+    
+    add_location(&map, "Andoria");
+    add_location(&map, "Risa");
 
+    add_link(&map, "Earth", "Andoria", 10);
+    add_link(&map, "Risa", "Andoria", 20);
+    add_link(&map, "Andoria", "Earth", 30);
+
+    delete_location(&map, "Andoria");
     // now we can print some node information. 
     // Print the first five nodes.
     size_t nodes_to_print = map.count < 5 ? map.count : 5;
