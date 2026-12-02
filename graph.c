@@ -273,16 +273,38 @@ void list_locations(Map *map) {
         printf("%s\n", map->nodes[i].name);
     }
 }
-// searches for a "needle" (search term) in the "haystack" (main string)
-void search_locations(Map *map, const char *search_term) {
-    //for all locations in map
+// Searches for locations containing the search term.
+// Returns an array of pointers to matching Nodes.
+Node **search_locations(
+    Map *map,
+    const char *search_term,
+    size_t *match_count
+) {
+    *match_count = 0;
+
+    // Allocate enough space for the maximum possible matches.
+    Node **matches = malloc(map->count * sizeof(Node *));
+
+    if (matches == NULL && map->count > 0) {
+        return NULL;
+    }
+
+    // Search every location.
     for (size_t i = 0; i < map->count; i++) {
-        // if the search returns something that is not null, return the haystack
+
         if (strstr(map->nodes[i].name, search_term) != NULL) {
-            printf("%s\n", map->nodes[i].name);
+
+            // Store a pointer to the matching node.
+            matches[*match_count] = &map->nodes[i];
+
+            // Increment the number of matches.
+            (*match_count)++;
         }
     }
+
+    return matches;
 }
+
 // slightly different implementation from find_node() which returns a pointer to a requested node from the id
 // whereas this  function seeks to return a pointer to the requested node from the name of the node itself. 
 Node *find_node_by_name(Map *map, const char *name) {

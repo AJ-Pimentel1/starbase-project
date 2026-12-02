@@ -39,7 +39,11 @@ PathInfo *dijkstra(Map *map, uint16_t start_id);
 // graph operations defined by specification. 
 void list_locations(Map *map);
 
-void search_locations(Map *map, const char *search_term);
+Node **search_locations(
+    Map *map,
+    const char *search_term,
+    size_t *match_count
+);
 
 void print_route(Map *map, const char *source, const char *destination);
 

@@ -210,7 +210,7 @@ bool load_map(const char *filename, Map *map){
 
 }
 
-
+/*
 int main(void) {
     Map map = {0};
 
@@ -358,4 +358,4 @@ int main(void) {
 
     return 0;
 }
-
+*/

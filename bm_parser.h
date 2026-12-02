@@ -5,7 +5,8 @@
 #include <stddef.h>
 #include <time.h>
 #include <stdio.h>
-
+#include <stdbool.h>
+#include <stdint.h>
 
 typedef struct {
     uint16_t weight; // our map specifies that weights and id are stored as uint16
@@ -42,6 +43,9 @@ typedef enum {
 NodeReadResult read_node(FILE *fp, Node *node);
 
 void free_node(Node *node);
+
+bool load_map(const char *filename, Map *map);
+void free_map(Map *map);
 
 #endif
 
